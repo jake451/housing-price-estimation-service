@@ -27,15 +27,16 @@ class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     model_id: Optional[str] = Field(None,
-                                    description="Model version to use. If ommitted, the service uses the latest model.",
-                                    examples=["2026-02-01T12-34-56Z_abc123"],
+                                    description="Model version to use. If omitted, the service uses the latest model.",
                                     )
-    features: PropertyFeatures
+    features: PropertyFeatures = Field(
+        description="Feature values for prediction."
+    )
 
 class PredictResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     model_id: str
-    prediction: float = Field(..., ge=0, le=1, description="Predicted sale price in USD")
+    prediction: float
     currency: Literal["USD"] = "USD"
     created_at: datetime

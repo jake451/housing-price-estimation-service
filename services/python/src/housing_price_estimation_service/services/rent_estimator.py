@@ -9,7 +9,7 @@ from housing_price_estimation_service.ml.train import train_model
 PROJECT_ROOT = Path(__file__).resolve().parents[5]
 DATA_DIR = PROJECT_ROOT / "data"
 
-class RentEstimatorService:
+class HousingPriceEstimatorService:
 
     def train(self, dataset_filename: str):
         path = DATA_DIR / "raw" / dataset_filename

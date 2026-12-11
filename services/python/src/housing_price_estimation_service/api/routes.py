@@ -16,12 +16,12 @@ from housing_price_estimation_service.schemas.model import (
     ModelRequest,
     ModelResponse, Artifacts,
 )
-from housing_price_estimation_service.services.rent_estimator import RentEstimatorService
+from housing_price_estimation_service.services.rent_estimator import HousingPriceEstimatorService
 
 DEFAULT_DATASET = "house_sales.csv"
 
 router = APIRouter()
-svc = RentEstimatorService()
+svc = HousingPriceEstimatorService()
 
 @router.post("/train", response_model=TrainResponse)
 def train(request: Optional[TrainRequest] = None):
